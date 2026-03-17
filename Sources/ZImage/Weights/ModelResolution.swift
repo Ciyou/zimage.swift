@@ -131,8 +131,14 @@ public struct ModelResolution {
       return URL(fileURLWithPath: hfHome).appendingPathComponent("hub")
     }
 
+    #if os(iOS) || os(tvOS) || os(watchOS) || os(visionOS)
+    // On iOS, use the Documents directory consistent with HubApi.shared
+    let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first!
+    return documents.appendingPathComponent("huggingface")
+    #else
     let homeDir = URL(fileURLWithPath: NSHomeDirectory())
     return homeDir.appendingPathComponent(".cache/huggingface/hub")
+    #endif
   }
 
   private static func createHubApi() -> HubApi {
