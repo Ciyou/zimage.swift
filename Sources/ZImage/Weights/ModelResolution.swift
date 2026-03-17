@@ -131,7 +131,7 @@ public struct ModelResolution {
       return URL(fileURLWithPath: hfHome).appendingPathComponent("hub")
     }
 
-    let homeDir = FileManager.default.homeDirectoryForCurrentUser
+    let homeDir = URL(fileURLWithPath: NSHomeDirectory())
     return homeDir.appendingPathComponent(".cache/huggingface/hub")
   }
 
